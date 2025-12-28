@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TODO アプリ</h1>
+        </header>
+
+        <div class="todo-input-section">
+            <form id="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todo-title" placeholder="タスク名を入力..." required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="todo-category">カテゴリ</label>
+                        <select id="todo-category">
+                            <option value="">カテゴリなし</option>
+                            <option value="work">仕事</option>
+                            <option value="personal">個人</option>
+                            <option value="shopping">買い物</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="todo-priority">優先度</label>
+                        <select id="todo-priority">
+                            <option value="low">低</option>
+                            <option value="medium" selected>中</option>
+                            <option value="high">高</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="todo-due-date">期限</label>
+                        <input type="date" id="todo-due-date">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="todo-tags">タグ (カンマ区切り)</label>
+                    <input type="text" id="todo-tags" placeholder="例: 緊急, 重要">
+                </div>
+
+                <button type="submit" class="btn btn-primary">追加</button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <label>フィルター:</label>
+                <select id="filter-category">
+                    <option value="all">すべてのカテゴリ</option>
+                    <option value="work">仕事</option>
+                    <option value="personal">個人</option>
+                    <option value="shopping">買い物</option>
+                    <option value="other">その他</option>
+                </select>
+
+                <select id="filter-priority">
+                    <option value="all">すべての優先度</option>
+                    <option value="high">高</option>
+                    <option value="medium">中</option>
+                    <option value="low">低</option>
+                </select>
+
+                <select id="filter-status">
+                    <option value="all">すべて</option>
+                    <option value="active">未完了</option>
+                    <option value="completed">完了済み</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-label">全タスク:</span>
+                <span id="stat-total">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">未完了:</span>
+                <span id="stat-active">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">完了:</span>
+                <span id="stat-completed">0</span>
+            </div>
+        </div>
+
+        <div class="todo-list" id="todo-list">
+            <!-- タスクがここに動的に追加されます -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
